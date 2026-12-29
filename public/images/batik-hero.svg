@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <!-- Traditional Malay Batik Parang & Awan Larat diagonal wave motif -->
+    <g id="parang-wave">
+      <!-- Main flowing diagonal S-curve (Parang blade / Awan Larat) -->
+      <path d="M-20,60 C15,20 45,10 80,0 C115,-10 145,-20 180,-60" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.9"/>
+      <path d="M-20,76 C15,36 45,26 80,16 C115,6 145,-4 180,-44" fill="none" stroke="#d4af37" stroke-width="1.1" opacity="0.65"/>
+      <!-- Parang scroll curls along the wave -->
+      <path d="M22,36 C32,20 48,18 54,28 C58,36 48,44 40,38 C35,34 38,28 44,28" fill="none" stroke="#d4af37" stroke-width="1.35"/>
+      <path d="M72,22 C82,6 98,4 104,14 C108,22 98,30 90,24 C85,20 88,14 94,14" fill="none" stroke="#d4af37" stroke-width="1.35"/>
+      <path d="M122,8 C132,-8 148,-10 154,0 C158,8 148,16 140,10 C135,6 138,0 144,0" fill="none" stroke="#d4af37" stroke-width="1.35"/>
+      <!-- Mlinjon (traditional diamond lozenge separators between parang bands) -->
+      <polygon points="36,56 44,48 52,56 44,64" fill="none" stroke="#d4af37" stroke-width="1.2"/>
+      <circle cx="44" cy="56" r="1.8" fill="#d4af37"/>
+      <polygon points="86,42 94,34 102,42 94,50" fill="none" stroke="#d4af37" stroke-width="1.2"/>
+      <circle cx="94" cy="42" r="1.8" fill="#d4af37"/>
+      <polygon points="136,28 144,20 152,28 144,36" fill="none" stroke="#d4af37" stroke-width="1.2"/>
+      <circle cx="144" cy="28" r="1.8" fill="#d4af37"/>
+      <!-- Delicate cecek dots -->
+      <circle cx="18" cy="58" r="1.2" fill="#d4af37" opacity="0.8"/>
+      <circle cx="68" cy="44" r="1.2" fill="#d4af37" opacity="0.8"/>
+      <circle cx="118" cy="30" r="1.2" fill="#d4af37" opacity="0.8"/>
+      <circle cx="168" cy="16" r="1.2" fill="#d4af37" opacity="0.8"/>
+    </g>
+  </defs>
+
+  <!-- Seamless diagonal bands wrapping cleanly on a 200x200 tile -->
+  <use href="#parang-wave" transform="translate(0, 0)"/>
+  <use href="#parang-wave" transform="translate(0, 100)"/>
+  <use href="#parang-wave" transform="translate(0, 200)"/>
+  <use href="#parang-wave" transform="translate(-100, 100)"/>
+  <use href="#parang-wave" transform="translate(100, 100)"/>
+  <use href="#parang-wave" transform="translate(100, 0)"/>
+  <use href="#parang-wave" transform="translate(-100, 200)"/>
+
+  <!-- Subtle diagonal guide hairlines -->
+  <line x1="0" y1="100" x2="100" y2="0" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.45"/>
+  <line x1="0" y1="200" x2="200" y2="0" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.45"/>
+  <line x1="100" y1="200" x2="200" y2="100" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.45"/>
+</svg>
