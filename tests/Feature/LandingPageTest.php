@@ -5,12 +5,23 @@ namespace Tests\Feature;
 use App\Livewire\JadualKelas;
 use App\Livewire\PendaftaranForm;
 use App\Livewire\ProgramCatalog;
-use Illuminate\Support\Facades\Storage;
+use App\Models\Pendaftaran;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
 
 class LandingPageTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(DatabaseSeeder::class);
+    }
+
     public function test_landing_page_renders_successfully_with_livewire_components(): void
     {
         $response = $this->get(route('home'));
@@ -47,10 +58,8 @@ class LandingPageTest extends TestCase
             ->assertSee('Tiada kelas dijadualkan');
     }
 
-    public function test_pendaftaran_form_validates_and_stores_registration(): void
+    public function test_pendaftaran_form_validates_and_stores_registration_in_database(): void
     {
-        Storage::fake('local');
-
         Livewire::test(PendaftaranForm::class)
             ->dispatch('program-selected', slug: 'talaqqi-musyafahah-bersanad')
             ->assertSet('programSlug', 'talaqqi-musyafahah-bersanad')
@@ -68,12 +77,12 @@ class LandingPageTest extends TestCase
             ->assertSet('berjayaDihantar', true)
             ->assertSee('Pendaftaran Berjaya Diterima!');
 
-        Storage::disk('local')->assertExists('pendaftaran.json');
-
-        $stored = json_decode((string) Storage::disk('local')->get('pendaftaran.json'), true);
-
-        $this->assertCount(1, $stored);
-        $this->assertSame('Ahmad Syafiq Bin Abdullah', $stored[0]['nama_penuh']);
-        $this->assertSame('talaqqi-musyafahah-bersanad', $stored[0]['program_slug']);
+        $this->assertDatabaseHas(Pendaftaran::class, [
+            'nama_penuh' => 'Ahmad Syafiq Bin Abdullah',
+            'no_telefon' => '012-3456789',
+            'emel' => 'syafiq@example.com',
+            'mod_pengajian' => 'Online',
+            'status' => 'baharu',
+        ]);
     }
 }

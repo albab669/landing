@@ -2,8 +2,10 @@
 
 namespace App\Livewire;
 
-use App\Support\QuranAcademyData;
+use App\Models\Program;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -27,35 +29,32 @@ class ProgramCatalog extends Component
     }
 
     /**
-     * Program yang ditapis mengikut kategori, mod, dan kata kunci carian.
+     * Program aktif dari pangkalan data mengikut penapisan.
      *
-     * @return array<int, array<string, mixed>>
+     * @return Collection<int, Program>
      */
     #[Computed]
-    public function programsDitapis(): array
+    public function programsDitapis(): Collection
     {
-        $carian = mb_strtolower(trim($this->carian));
+        $carian = trim($this->carian);
 
-        return array_values(array_filter(
-            QuranAcademyData::programs(),
-            function (array $program) use ($carian): bool {
-                if ($this->kategoriAktif !== 'Semua' && $program['kategori'] !== $this->kategoriAktif) {
-                    return false;
-                }
-
-                if ($this->modAktif !== 'Semua' && ! in_array($this->modAktif, $program['mod'], true)) {
-                    return false;
-                }
-
-                if ($carian !== '') {
-                    $teks = mb_strtolower($program['nama'].' '.$program['ringkasan'].' '.$program['tahap']);
-
-                    return str_contains($teks, $carian);
-                }
-
-                return true;
-            }
-        ));
+        return Program::query()
+            ->where('aktif', true)
+            ->when($this->kategoriAktif !== 'Semua', function (Builder $query): void {
+                $query->where('kategori', $this->kategoriAktif);
+            })
+            ->when($this->modAktif !== 'Semua', function (Builder $query): void {
+                $query->whereJsonContains('mod', $this->modAktif);
+            })
+            ->when($carian !== '', function (Builder $query) use ($carian): void {
+                $query->where(function (Builder $subQuery) use ($carian): void {
+                    $subQuery->where('nama', 'like', '%'.$carian.'%')
+                        ->orWhere('ringkasan', 'like', '%'.$carian.'%')
+                        ->orWhere('tahap', 'like', '%'.$carian.'%');
+                });
+            })
+            ->orderBy('id')
+            ->get();
     }
 
     public function setKategori(string $kategori): void

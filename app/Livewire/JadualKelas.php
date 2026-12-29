@@ -2,8 +2,10 @@
 
 namespace App\Livewire;
 
-use App\Support\QuranAcademyData;
+use App\Models\Jadual;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 
@@ -36,27 +38,23 @@ class JadualKelas extends Component
     }
 
     /**
-     * Jadual kelas yang ditapis mengikut hari dan sesi.
+     * Jadual kelas aktif dari pangkalan data mengikut hari dan sesi.
      *
-     * @return array<int, array<string, mixed>>
+     * @return Collection<int, Jadual>
      */
     #[Computed]
-    public function jadualDitapis(): array
+    public function jadualDitapis(): Collection
     {
-        return array_values(array_filter(
-            QuranAcademyData::jadual(),
-            function (array $slot): bool {
-                if ($this->hariAktif !== 'Semua' && $slot['hari'] !== $this->hariAktif) {
-                    return false;
-                }
-
-                if ($this->sesiAktif !== 'Semua' && $slot['sesi'] !== $this->sesiAktif) {
-                    return false;
-                }
-
-                return true;
-            }
-        ));
+        return Jadual::query()
+            ->where('aktif', true)
+            ->when($this->hariAktif !== 'Semua', function (Builder $query): void {
+                $query->where('hari', $this->hariAktif);
+            })
+            ->when($this->sesiAktif !== 'Semua', function (Builder $query): void {
+                $query->where('sesi', $this->sesiAktif);
+            })
+            ->orderBy('id')
+            ->get();
     }
 
     public function setHari(string $hari): void

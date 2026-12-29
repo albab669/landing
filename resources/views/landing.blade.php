@@ -459,7 +459,12 @@
 
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 small text-white-50">
                 <div>&copy; {{ date('Y') }} Pusat Pengajian Al-Quran Al-Hidayah. Hak cipta terpelihara.</div>
-                <div class="mt-2 mt-md-0">Dibina dengan Laravel, Livewire & Bootstrap 5</div>
+                <div class="mt-2 mt-md-0 d-flex align-items-center gap-3">
+                    <span>Dibina dengan Laravel, Livewire & Bootstrap 5</span>
+                    <a href="{{ route('admin.login') }}" class="text-gold text-decoration-none fw-semibold">
+                        <i class="bi bi-shield-lock me-1"></i>Portal Admin
+                    </a>
+                </div>
             </div>
         </div>
     </footer>

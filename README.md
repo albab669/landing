@@ -25,7 +25,7 @@ Landing page rasmi untuk **Pusat Pengajian Al-Quran Al-Hidayah** yang dibina men
 - **Jadual Kelas Mingguan (`JadualKelas`)**:
   - Penapisan jadual mengikut hari dan sesi (*Pagi, Petang, Malam*) beserta paparan kekosongan slot.
 - **Borang Pendaftaran & Penilaian Percuma (`PendaftaranForm`)**:
-  - Pengesahan input dalam Bahasa Melayu, paparan anggaran yuran bulanan automatik, penjanaan nombor rujukan (`AQH-YYYY-XXXXX`), dan penyimpanan rekod ke `storage/app/private/pendaftaran.json`.
+  - Pengesahan input dalam Bahasa Melayu, paparan anggaran yuran bulanan automatik, penjanaan nombor rujukan (`AQH-YYYY-XXXXX`), dan penyimpanan rekod ke pangkalan data MySQL (jadual `pendaftarans`).
 - **Seksyen Lengkap**: Kelebihan Kami, Barisan Asatizah, Testimoni, Soalan Lazim (FAQ Accordion), dan Footer.
 
 ## Struktur Fail Utama
@@ -68,20 +68,28 @@ tests/Feature/
    composer install
    ```
 
-2. **Sediakan fail persekitaran `.env`**
+2. **Sediakan fail persekitaran `.env` & pangkalan data MySQL**
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
-   Pastikan tetapan berikut disemak dalam `.env` jika tidak menggunakan pangkalan data:
+   Tetapkan maklumat pangkalan data MySQL anda dalam `.env`:
    ```env
    APP_NAME="Pusat Pengajian Al-Quran Al-Hidayah"
-   SESSION_DRIVER=file
-   CACHE_STORE=file
-   QUEUE_CONNECTION=sync
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=landing
+   DB_USERNAME=root
+   DB_PASSWORD=kata_laluan_mysql_anda
    ```
 
-3. **Jalankan pelayan pembangunan**
+3. **Jalankan migrasi & seeder pangkalan data**
+   ```bash
+   php artisan migrate --seed
+   ```
+
+4. **Jalankan pelayan pembangunan**
    ```bash
    php artisan serve
    ```
@@ -94,6 +102,15 @@ Untuk mengemas kini senarai program, yuran, jadual kelas, barisan tenaga pengaja
 
 Untuk menukar alamat, nombor telefon/WhatsApp, atau maklumat profil pusat pengajian, sunting:
 - `resources/views/landing.blade.php`
+
+## Portal Admin
+
+Akses halaman log masuk pentadbir di `/admin/login` (atau melalui pautan **Portal Admin** di footer):
+
+- **Emel Lalai**: `admin@alhidayahquran.my`
+- **Kata Laluan Lalai**: `password123`
+
+> Akaun pentadbir dijana secara automatik oleh `AdminUserSeeder` apabila anda menjalankan `php artisan migrate --seed`. Sila tukar kata laluan lalai sebelum digunakan di persekitaran produksi.
 
 ## Menjalankan Ujian & Pemformatan Kod
 

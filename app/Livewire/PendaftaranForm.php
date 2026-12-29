@@ -2,9 +2,10 @@
 
 namespace App\Livewire;
 
-use App\Support\QuranAcademyData;
+use App\Models\Pendaftaran;
+use App\Models\Program;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
@@ -20,7 +21,7 @@ class PendaftaranForm extends Component
 
     public string $kategoriUmur = 'Kanak-Kanak (5 - 12 Tahun)';
 
-    public string $programSlug = 'asas-iqra-kanak-kanak';
+    public string $programSlug = '';
 
     public string $modPengajian = 'Bersemuka';
 
@@ -34,6 +35,18 @@ class PendaftaranForm extends Component
 
     public string $namaProgramDisahkan = '';
 
+    public function mount(): void
+    {
+        $firstProgram = Program::query()
+            ->where('aktif', true)
+            ->orderBy('id')
+            ->first();
+
+        if ($firstProgram !== null) {
+            $this->programSlug = $firstProgram->slug;
+        }
+    }
+
     /**
      * Peraturan pengesahan borang pendaftaran.
      *
@@ -41,14 +54,12 @@ class PendaftaranForm extends Component
      */
     protected function rules(): array
     {
-        $slugs = array_column(QuranAcademyData::programs(), 'slug');
-
         return [
             'namaPenuh' => ['required', 'string', 'min:3', 'max:120'],
             'noTelefon' => ['required', 'string', 'min:9', 'max:20'],
             'emel' => ['required', 'email', 'max:120'],
             'kategoriUmur' => ['required', 'string'],
-            'programSlug' => ['required', 'in:'.implode(',', $slugs)],
+            'programSlug' => ['required', 'exists:programs,slug'],
             'modPengajian' => ['required', 'in:Bersemuka,Online'],
             'tahapBacaan' => ['required', 'string'],
             'catatan' => ['nullable', 'string', 'max:500'],
@@ -70,42 +81,50 @@ class PendaftaranForm extends Component
             'emel.required' => 'Sila masukkan alamat emel anda.',
             'emel.email' => 'Sila masukkan format alamat emel yang sah.',
             'programSlug.required' => 'Sila pilih program pengajian.',
+            'programSlug.exists' => 'Program yang dipilih tidak ditemui.',
         ];
     }
 
     /**
-     * Senarai semua program untuk pilihan dropdown.
+     * Senarai semua program aktif untuk pilihan dropdown.
      *
-     * @return array<int, array<string, mixed>>
+     * @return Collection<int, Program>
      */
     #[Computed]
-    public function senaraiProgram(): array
+    public function senaraiProgram(): Collection
     {
-        return QuranAcademyData::programs();
+        return Program::query()
+            ->where('aktif', true)
+            ->orderBy('id')
+            ->get();
     }
 
     /**
      * Maklumat program yang sedang dipilih oleh pengguna.
-     *
-     * @return array<string, mixed>|null
      */
     #[Computed]
-    public function programDipilih(): ?array
+    public function programDipilih(): ?Program
     {
-        return QuranAcademyData::findProgram($this->programSlug);
+        if ($this->programSlug === '') {
+            return null;
+        }
+
+        return Program::query()
+            ->where('slug', $this->programSlug)
+            ->first();
     }
 
     #[On('program-selected')]
     public function pilihProgramDariKatalog(string $slug): void
     {
-        $program = QuranAcademyData::findProgram($slug);
+        $program = Program::query()->where('slug', $slug)->first();
 
         if ($program !== null) {
-            $this->programSlug = $slug;
+            $this->programSlug = $program->slug;
             $this->berjayaDihantar = false;
 
-            if (! in_array($this->modPengajian, $program['mod'], true)) {
-                $this->modPengajian = $program['mod'][0];
+            if (! in_array($this->modPengajian, $program->mod, true) && count($program->mod) > 0) {
+                $this->modPengajian = $program->mod[0];
             }
         }
     }
@@ -114,43 +133,28 @@ class PendaftaranForm extends Component
     {
         $validated = $this->validate();
 
-        $program = QuranAcademyData::findProgram($validated['programSlug']);
+        $program = Program::query()
+            ->where('slug', $validated['programSlug'])
+            ->firstOrFail();
+
         $rujukan = 'AQH-'.now()->format('Y').'-'.Str::upper(Str::random(5));
 
-        $rekod = [
+        Pendaftaran::query()->create([
             'no_rujukan' => $rujukan,
+            'program_id' => $program->id,
             'nama_penuh' => $validated['namaPenuh'],
             'no_telefon' => $validated['noTelefon'],
             'emel' => $validated['emel'],
             'kategori_umur' => $validated['kategoriUmur'],
-            'program_slug' => $validated['programSlug'],
-            'program_nama' => $program['nama'] ?? $validated['programSlug'],
-            'yuran_bulanan' => $program['yuran'] ?? 0,
             'mod_pengajian' => $validated['modPengajian'],
             'tahap_bacaan' => $validated['tahapBacaan'],
-            'catatan' => $validated['catatan'],
-            'dihantar_pada' => now()->toIso8601String(),
-        ];
-
-        $senaraiSediaAda = [];
-
-        if (Storage::disk('local')->exists('pendaftaran.json')) {
-            $decoded = json_decode((string) Storage::disk('local')->get('pendaftaran.json'), true);
-
-            if (is_array($decoded)) {
-                $senaraiSediaAda = $decoded;
-            }
-        }
-
-        $senaraiSediaAda[] = $rekod;
-
-        Storage::disk('local')->put(
-            'pendaftaran.json',
-            json_encode($senaraiSediaAda, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
-        );
+            'yuran_bulanan' => $program->yuran,
+            'catatan' => $validated['catatan'] !== '' ? $validated['catatan'] : null,
+            'status' => 'baharu',
+        ]);
 
         $this->noRujukan = $rujukan;
-        $this->namaProgramDisahkan = $rekod['program_nama'];
+        $this->namaProgramDisahkan = $program->nama;
         $this->berjayaDihantar = true;
     }
 
