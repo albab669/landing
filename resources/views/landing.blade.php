@@ -2,15 +2,15 @@
 
 @section('content')
     {{-- Navbar --}}
-    <nav class="navbar navbar-expand-lg navbar-glass sticky-top py-3">
+    <nav id="siteNavbar" class="navbar navbar-expand-lg navbar-glass sticky-top py-3">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-emerald" href="#utama">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-1 bg-emerald text-white" style="width: 40px; height: 40px;">
+                <span class="brand-icon d-inline-flex align-items-center justify-content-center rounded-1 bg-emerald text-white">
                     <i class="bi bi-book-half fs-5"></i>
                 </span>
                 <span class="lh-sm">
                     <span class="d-block fs-6 fw-bold">{{ $tetapan['nama_ringkas'] }}</span>
-                    <small class="d-block text-muted fw-medium" style="font-size: 0.72rem;">Pusat Pengajian Al-Quran</small>
+                    <small class="brand-subtitle d-block text-muted fw-medium" style="font-size: 0.72rem;">Pusat Pengajian Al-Quran</small>
                 </span>
             </a>
 
@@ -28,7 +28,7 @@
                     <li class="nav-item"><a class="nav-link" href="#soalan-lazim">FAQ</a></li>
                 </ul>
                 <div class="d-flex gap-2">
-                    <a href="#pendaftaran" class="btn btn-emerald rounded-1 px-4">
+                    <a href="#pendaftaran" class="btn btn-emerald btn-nav-cta rounded-1 px-4">
                         <i class="bi bi-pencil-square me-1"></i> Daftar Sekarang
                     </a>
                 </div>

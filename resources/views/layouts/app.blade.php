@@ -131,6 +131,40 @@
             background-color: rgba(250, 248, 243, 0.94);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(13, 74, 62, 0.08);
+            transition: padding 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .navbar-glass .brand-icon {
+            width: 40px;
+            height: 40px;
+            transition: width 0.25s ease, height 0.25s ease, font-size 0.25s ease;
+        }
+
+        .navbar-glass.navbar-scrolled {
+            padding-top: 0.4rem !important;
+            padding-bottom: 0.4rem !important;
+            background-color: rgba(250, 248, 243, 0.98);
+            box-shadow: 0 6px 20px rgba(13, 74, 62, 0.09);
+        }
+
+        .navbar-glass.navbar-scrolled .brand-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .navbar-glass.navbar-scrolled .brand-subtitle {
+            display: none !important;
+        }
+
+        .navbar-glass.navbar-scrolled .nav-link {
+            padding-top: 0.35rem;
+            padding-bottom: 0.35rem;
+            font-size: 0.92rem;
+        }
+
+        .navbar-glass.navbar-scrolled .btn-nav-cta {
+            padding: 0.32rem 0.9rem !important;
+            font-size: 0.875rem;
         }
 
         .navbar-glass .nav-link {
@@ -506,6 +540,15 @@
         });
 
         document.addEventListener('DOMContentLoaded', () => {
+            const navbar = document.getElementById('siteNavbar');
+            if (navbar) {
+                const onScroll = () => {
+                    navbar.classList.toggle('navbar-scrolled', window.scrollY > 40);
+                };
+                onScroll();
+                window.addEventListener('scroll', onScroll, { passive: true });
+            }
+
             const revealEls = document.querySelectorAll('[data-reveal]');
 
             if (!('IntersectionObserver' in window) || revealEls.length === 0) {
