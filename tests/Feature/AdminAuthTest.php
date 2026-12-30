@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Livewire\Admin\Dashboard;
-use App\Livewire\Admin\Login;
 use App\Models\Pendaftaran;
 use App\Models\Program;
 use App\Models\User;
@@ -33,8 +32,7 @@ class AdminAuthTest extends TestCase
     {
         $this->get(route('admin.login'))
             ->assertOk()
-            ->assertSee('Log Masuk Admin')
-            ->assertSeeLivewire(Login::class);
+            ->assertSee('Log Masuk Admin');
     }
 
     public function test_admin_login_auto_creates_default_admin_if_users_table_is_empty(): void
@@ -53,22 +51,23 @@ class AdminAuthTest extends TestCase
 
     public function test_admin_cannot_login_with_invalid_credentials(): void
     {
-        Livewire::test(Login::class)
-            ->set('email', 'admin@alhidayahquran.my')
-            ->set('password', 'kata-laluan-salah')
-            ->call('logMasuk')
-            ->assertHasErrors(['email']);
+        $this->from(route('admin.login'))
+            ->post(route('admin.login.store'), [
+                'email' => 'admin@alhidayahquran.my',
+                'password' => 'kata-laluan-salah',
+            ])
+            ->assertRedirect(route('admin.login'))
+            ->assertSessionHasErrors(['email']);
 
         $this->assertGuest();
     }
 
     public function test_admin_can_login_and_access_dashboard(): void
     {
-        Livewire::test(Login::class)
-            ->set('email', 'admin@alhidayahquran.my')
-            ->set('password', 'password123')
-            ->call('logMasuk')
-            ->assertHasNoErrors()
+        $this->post(route('admin.login.store'), [
+            'email' => 'admin@alhidayahquran.my',
+            'password' => 'password123',
+        ])
             ->assertRedirect(route('admin.dashboard'));
 
         $this->assertAuthenticated();

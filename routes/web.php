@@ -1,9 +1,7 @@
 <?php
 
+use App\Http\Controllers\AdminAuthController;
 use App\Support\QuranAcademyData;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,18 +14,12 @@ Route::get('/', function () {
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('guest')->group(function (): void {
-        Route::view('/login', 'admin.login')->name('login');
+        Route::get('/login', [AdminAuthController::class, 'showLogin'])->name('login');
+        Route::post('/login', [AdminAuthController::class, 'login'])->name('login.store');
     });
 
     Route::middleware('auth')->group(function (): void {
         Route::view('/', 'admin.dashboard')->name('dashboard');
-
-        Route::post('/logout', function (Request $request): RedirectResponse {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()->route('admin.login');
-        })->name('logout');
+        Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
     });
 });
