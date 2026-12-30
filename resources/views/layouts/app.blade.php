@@ -137,11 +137,29 @@
             color: var(--quran-ink);
             font-weight: 500;
             padding: 0.5rem 0.9rem;
+            position: relative;
             transition: color 0.2s ease;
+        }
+
+        .navbar-glass .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0.9rem;
+            right: 0.9rem;
+            bottom: 0.2rem;
+            height: 2px;
+            background-color: var(--quran-gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
         }
 
         .navbar-glass .nav-link:hover {
             color: var(--quran-emerald);
+        }
+
+        .navbar-glass .nav-link:hover::after {
+            transform: scaleX(1);
         }
 
         /* Hero section with distinct local Batik Parang & Awan Larat pattern */
@@ -159,6 +177,7 @@
             background-image: url("{{ asset('images/batik-hero.svg') }}");
             background-repeat: repeat;
             background-size: 200px 200px;
+            animation: batikDrift 45s linear infinite;
             pointer-events: none;
         }
 
@@ -344,6 +363,97 @@
             align-items: center;
             justify-content: center;
             font-size: 1.45rem;
+            transition: transform 0.25s ease;
+        }
+
+        .feature-card:hover .icon-box,
+        .program-card:hover .icon-box {
+            transform: scale(1.08);
+        }
+
+        /* Animations */
+        @keyframes batikDrift {
+            from {
+                background-position: 0 0;
+            }
+            to {
+                background-position: 200px 200px;
+            }
+        }
+
+        @keyframes fadeUpIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes waPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(25, 135, 84, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(25, 135, 84, 0);
+            }
+        }
+
+        .anim-hero {
+            opacity: 0;
+            animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .anim-delay-1 { animation-delay: 0.08s; }
+        .anim-delay-2 { animation-delay: 0.16s; }
+        .anim-delay-3 { animation-delay: 0.24s; }
+        .anim-delay-4 { animation-delay: 0.34s; }
+
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        [data-reveal].is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        [data-reveal-delay="1"] { transition-delay: 0.06s; }
+        [data-reveal-delay="2"] { transition-delay: 0.13s; }
+        [data-reveal-delay="3"] { transition-delay: 0.20s; }
+        [data-reveal-delay="4"] { transition-delay: 0.27s; }
+
+        .btn-wa-float {
+            animation: waPulse 2.6s infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-wa-float:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-section::before,
+            .anim-hero,
+            .btn-wa-float {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
         }
 
         .avatar-circle {
@@ -393,6 +503,26 @@
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealEls = document.querySelectorAll('[data-reveal]');
+
+            if (!('IntersectionObserver' in window) || revealEls.length === 0) {
+                revealEls.forEach((el) => el.classList.add('is-visible'));
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+            revealEls.forEach((el) => observer.observe(el));
         });
     </script>
 </body>

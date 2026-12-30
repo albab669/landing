@@ -41,27 +41,27 @@
         <div class="container py-lg-5 position-relative">
             <div class="row align-items-center g-5">
                 <div class="col-lg-7">
-                    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-1 mb-4" style="background: rgba(200, 155, 60, 0.18); border: 1px solid rgba(200, 155, 60, 0.35);">
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-1 mb-4 anim-hero" style="background: rgba(200, 155, 60, 0.18); border: 1px solid rgba(200, 155, 60, 0.35);">
                         <i class="bi bi-stars text-gold"></i>
                         <span class="small fw-semibold text-white">{{ $tetapan['pengumuman_hero'] }}</span>
                     </div>
 
-                    <p class="font-arabic fs-3 text-gold mb-2" dir="rtl" lang="ar">
+                    <p class="font-arabic fs-3 text-gold mb-2 anim-hero anim-delay-1" dir="rtl" lang="ar">
                         خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ
                     </p>
-                    <p class="small text-white-50 fst-italic mb-4">
+                    <p class="small text-white-50 fst-italic mb-4 anim-hero anim-delay-1">
                         "Sebaik-baik kamu adalah orang yang mempelajari Al-Quran dan mengajarkannya." — HR. Al-Bukhari
                     </p>
 
-                    <h1 class="display-5 fw-extrabold lh-sm mb-3">
+                    <h1 class="display-5 fw-extrabold lh-sm mb-3 anim-hero anim-delay-2">
                         {{ $tetapan['tajuk_hero'] }}
                     </h1>
 
-                    <p class="lead text-white-50 mb-4 pe-lg-4" style="font-size: 1.08rem;">
+                    <p class="lead text-white-50 mb-4 pe-lg-4 anim-hero anim-delay-2" style="font-size: 1.08rem;">
                         {{ $tetapan['subtajuk_hero'] }}
                     </p>
 
-                    <div class="d-flex flex-wrap gap-3 mb-4">
+                    <div class="d-flex flex-wrap gap-3 mb-4 anim-hero anim-delay-3">
                         <a href="#pendaftaran" class="btn btn-gold btn-lg rounded-1 px-4">
                             <i class="bi bi-calendar-check me-2"></i>Daftar Penilaian Percuma
                         </a>
@@ -83,7 +83,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-5">
+                <div class="col-lg-5 anim-hero anim-delay-4">
                     <div class="hero-card rounded-1 p-4 p-md-5 shadow-lg">
                         <div class="d-flex align-items-center justify-content-between mb-4">
                             <div>
@@ -140,7 +140,7 @@
     {{-- Kelebihan Kami --}}
     <section id="kelebihan" class="section-padding batik-light-section">
         <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;" data-reveal>
                 <span class="section-badge mb-3">
                     <i class="bi bi-gem"></i> Kenapa Pilih Al-Hidayah
                 </span>
@@ -151,7 +151,7 @@
             </div>
 
             <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="1">
                     <div class="feature-card p-4 h-100">
                         <div class="icon-box bg-emerald-soft text-emerald mb-3">
                             <i class="bi bi-patch-check"></i>
@@ -163,7 +163,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="2">
                     <div class="feature-card p-4 h-100">
                         <div class="icon-box bg-gold-soft text-gold mb-3">
                             <i class="bi bi-people"></i>
@@ -175,7 +175,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="3">
                     <div class="feature-card p-4 h-100">
                         <div class="icon-box bg-emerald-soft text-emerald mb-3">
                             <i class="bi bi-laptop"></i>
@@ -187,7 +187,7 @@
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="4">
                     <div class="feature-card p-4 h-100">
                         <div class="icon-box bg-gold-soft text-gold mb-3">
                             <i class="bi bi-graph-up-arrow"></i>
@@ -205,7 +205,7 @@
     {{-- Program Pengajian (Livewire Component) --}}
     <section id="program" class="section-padding bg-white border-top border-bottom">
         <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+            <div class="text-center mx-auto mb-5" style="max-width: 700px;" data-reveal>
                 <span class="section-badge mb-3">
                     <i class="bi bi-book"></i> Program Pengajian
                 </span>
@@ -222,7 +222,7 @@
     {{-- Jadual Kelas Mingguan (Livewire Component) --}}
     <section id="jadual" class="section-padding batik-light-section">
         <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;" data-reveal>
                 <span class="section-badge mb-3">
                     <i class="bi bi-calendar3"></i> Jadual Mingguan
                 </span>
@@ -239,7 +239,7 @@
     {{-- Tenaga Pengajar --}}
     <section id="pengajar" class="section-padding bg-white border-top border-bottom">
         <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;" data-reveal>
                 <span class="section-badge mb-3">
                     <i class="bi bi-mortarboard"></i> Barisan Asatizah
                 </span>
@@ -250,8 +250,8 @@
             </div>
 
             <div class="row g-4">
-                @foreach ($pengajar as $guru)
-                    <div class="col-md-6 col-lg-3">
+                @foreach ($pengajar as $index => $guru)
+                    <div class="col-md-6 col-lg-3" data-reveal data-reveal-delay="{{ ($index % 4) + 1 }}">
                         <div class="teacher-card p-4 h-100 text-center">
                             <div class="avatar-circle mx-auto mb-3">{{ $guru['inisial'] }}</div>
                             <h3 class="h6 fw-bold mb-1">{{ $guru['nama'] }}</h3>
@@ -271,7 +271,7 @@
     {{-- Testimoni --}}
     <section id="testimoni" class="section-padding batik-light-section">
         <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;" data-reveal>
                 <span class="section-badge mb-3">
                     <i class="bi bi-chat-heart"></i> Kata Pelajar & Ibu Bapa
                 </span>
@@ -282,8 +282,8 @@
             </div>
 
             <div class="row g-4">
-                @foreach ($testimoni as $item)
-                    <div class="col-lg-4">
+                @foreach ($testimoni as $index => $item)
+                    <div class="col-lg-4" data-reveal data-reveal-delay="{{ ($index % 3) + 1 }}">
                         <div class="testimonial-card p-4 h-100 d-flex flex-column">
                             <div class="text-gold mb-3">
                                 @for ($i = 0; $i < ($item->bintang ?? 5); $i++)
@@ -310,7 +310,7 @@
     <section id="pendaftaran" class="section-padding batik-emerald-section text-white position-relative">
         <div class="container">
             <div class="row g-5 align-items-start">
-                <div class="col-lg-5">
+                <div class="col-lg-5" data-reveal>
                     <span class="badge bg-gold-soft text-emerald rounded-1 px-3 py-2 fw-bold mb-3">
                         <i class="bi bi-pencil-square me-1"></i> Pendaftaran Dalam Talian
                     </span>
@@ -362,7 +362,7 @@
     {{-- Soalan Lazim (FAQ) --}}
     <section id="soalan-lazim" class="section-padding bg-white">
         <div class="container">
-            <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+            <div class="text-center mx-auto mb-5" style="max-width: 680px;" data-reveal>
                 <span class="section-badge mb-3">
                     <i class="bi bi-question-circle"></i> Soalan Lazim
                 </span>
@@ -474,7 +474,7 @@
             href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $tetapan['whatsapp']) }}?text={{ urlencode('Assalamualaikum, saya ingin bertanya tentang kelas pengajian Al-Quran.') }}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-success shadow-lg rounded-1 d-inline-flex align-items-center gap-2 position-fixed bottom-0 end-0 m-4 px-3 py-2"
+            class="btn btn-success btn-wa-float shadow-lg rounded-1 d-inline-flex align-items-center gap-2 position-fixed bottom-0 end-0 m-4 px-3 py-2"
             style="z-index: 1030;"
             aria-label="Hubungi kami di WhatsApp"
         >
