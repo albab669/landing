@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin;
 
+use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
@@ -16,6 +17,18 @@ class Login extends Component
     public string $password = '';
 
     public bool $ingatSaya = false;
+
+    public function mount(): void
+    {
+        if (User::query()->doesntExist()) {
+            User::query()->create([
+                'name' => 'Pentadbir Al-Hidayah',
+                'email' => 'admin@alhidayahquran.my',
+                'password' => 'password123',
+                'email_verified_at' => now(),
+            ]);
+        }
+    }
 
     /**
      * @return array<string, array<int, string>>

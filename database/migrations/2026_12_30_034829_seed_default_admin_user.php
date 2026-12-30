@@ -1,24 +1,29 @@
 <?php
 
-use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 return new class extends Migration
 {
     public function up(): void
     {
-        User::query()->updateOrCreate(
+        $now = now();
+
+        DB::table('users')->updateOrInsert(
             ['email' => 'admin@alhidayahquran.my'],
             [
                 'name' => 'Pentadbir Al-Hidayah',
-                'password' => 'password123',
-                'email_verified_at' => now(),
+                'password' => Hash::make('password123'),
+                'email_verified_at' => $now,
+                'created_at' => $now,
+                'updated_at' => $now,
             ]
         );
     }
 
     public function down(): void
     {
-        User::query()->where('email', 'admin@alhidayahquran.my')->delete();
+        DB::table('users')->where('email', 'admin@alhidayahquran.my')->delete();
     }
 };

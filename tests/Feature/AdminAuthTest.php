@@ -37,6 +37,20 @@ class AdminAuthTest extends TestCase
             ->assertSeeLivewire(Login::class);
     }
 
+    public function test_admin_login_auto_creates_default_admin_if_users_table_is_empty(): void
+    {
+        User::query()->delete();
+
+        $this->assertDatabaseCount(User::class, 0);
+
+        $this->get(route('admin.login'))->assertOk();
+
+        $this->assertDatabaseHas(User::class, [
+            'email' => 'admin@alhidayahquran.my',
+            'name' => 'Pentadbir Al-Hidayah',
+        ]);
+    }
+
     public function test_admin_cannot_login_with_invalid_credentials(): void
     {
         Livewire::test(Login::class)
