@@ -22,7 +22,6 @@
                         type="email"
                         wire:model="email"
                         class="form-control @error('email') is-invalid @enderror"
-                        placeholder="admin@alhidayahquran.my"
                         autocomplete="username"
                         autofocus
                     >
@@ -43,7 +42,6 @@
                         type="password"
                         wire:model="password"
                         class="form-control @error('password') is-invalid @enderror"
-                        placeholder="Masukkan kata laluan"
                         autocomplete="current-password"
                     >
                     @error('password')

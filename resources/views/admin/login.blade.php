@@ -46,7 +46,6 @@
                                             type="email"
                                             value="{{ old('email') }}"
                                             class="form-control @error('email') is-invalid @enderror"
-                                            placeholder="admin@alhidayahquran.my"
                                             autocomplete="username"
                                             required
                                             autofocus
@@ -68,7 +67,6 @@
                                             name="password"
                                             type="password"
                                             class="form-control @error('password') is-invalid @enderror"
-                                            placeholder="Masukkan kata laluan"
                                             autocomplete="current-password"
                                             required
                                         >
