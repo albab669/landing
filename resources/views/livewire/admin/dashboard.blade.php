@@ -1,15 +1,4 @@
 <div>
-    {{-- Header --}}
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-        <div>
-            <span class="section-badge mb-2">
-                <i class="bi bi-speedometer2"></i> Papan Pemuka Pentadbir
-            </span>
-            <h1 class="h3 fw-bold text-emerald mb-1">Pengurusan Pendaftaran Pelajar</h1>
-            <p class="text-secondary small mb-0">Semak permohonan baharu, kemas kini status susulan, dan pantau program aktif.</p>
-        </div>
-    </div>
-
     {{-- Statistik Ringkas --}}
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
@@ -79,8 +68,60 @@
         </div>
     </div>
 
-    {{-- Jadual Senarai Pendaftaran --}}
-    <div class="card border rounded-1 overflow-hidden shadow-sm">
+    {{-- Paparan Kad Mudah Alih (Mobile < md) --}}
+    <div class="d-md-none d-flex flex-column gap-3" wire:loading.class="opacity-50">
+        @forelse ($this->senaraiPendaftaran as $item)
+            <div class="bg-white border rounded-1 p-3 shadow-sm" wire:key="mobile-pendaftaran-{{ $item->id }}">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                    <div>
+                        <div class="fw-bold text-emerald small">{{ $item->no_rujukan }}</div>
+                        <div class="fw-bold">{{ $item->nama_penuh }}</div>
+                    </div>
+                    <button
+                        type="button"
+                        wire:click="padamPendaftaran({{ $item->id }})"
+                        wire:confirm="Padam rekod pendaftaran {{ $item->no_rujukan }}?"
+                        class="btn btn-sm btn-outline-danger rounded-1"
+                        title="Padam rekod"
+                    >
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+
+                <div class="small text-secondary mb-2">
+                    <div><i class="bi bi-telephone me-1"></i>{{ $item->no_telefon }}</div>
+                    <div><i class="bi bi-envelope me-1"></i>{{ $item->emel }}</div>
+                    <div class="mt-1 fw-semibold text-dark">{{ $item->program?->nama ?? '-' }}</div>
+                    <div>{{ $item->mod_pengajian }} &middot; RM{{ $item->yuran_bulanan }}/bln &middot; {{ $item->tahap_bacaan }}</div>
+                    @if ($item->catatan)
+                        <div class="fst-italic text-muted mt-1">"{{ $item->catatan }}"</div>
+                    @endif
+                </div>
+
+                <div class="pt-2 border-top d-flex align-items-center justify-content-between gap-2">
+                    <span class="small text-muted">{{ $item->created_at?->format('d/m/Y H:i') }}</span>
+                    <select
+                        class="form-select form-select-sm w-auto"
+                        aria-label="Status pendaftaran {{ $item->no_rujukan }}"
+                        wire:change="kemaskiniStatus({{ $item->id }}, $event.target.value)"
+                    >
+                        <option value="baharu" @selected($item->status === 'baharu')>Baharu</option>
+                        <option value="dihubungi" @selected($item->status === 'dihubungi')>Dihubungi</option>
+                        <option value="disahkan" @selected($item->status === 'disahkan')>Disahkan</option>
+                        <option value="batal" @selected($item->status === 'batal')>Batal</option>
+                    </select>
+                </div>
+            </div>
+        @empty
+            <div class="bg-white border rounded-1 p-4 text-center text-secondary small">
+                <i class="bi bi-inbox fs-2 d-block mb-2 text-muted"></i>
+                Belum ada rekod pendaftaran untuk paparan ini.
+            </div>
+        @endforelse
+    </div>
+
+    {{-- Jadual Senarai Pendaftaran (Desktop >= md) --}}
+    <div class="card border rounded-1 overflow-hidden shadow-sm d-none d-md-block">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead class="bg-emerald text-white">

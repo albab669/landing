@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="130" viewBox="0 0 130 130">
+  <defs>
+    <!-- Batik Bunga Raya & Kerawang Diraja (Royal Burgundy) -->
+    <g id="bunga-diraja">
+      <path d="M0,-28 C12,-24 14,-8 0,0 C-14,-8 -12,-24 0,-28 Z" fill="none" stroke="#f3c677" stroke-width="1.2"/>
+      <path d="M0,-28 C12,-24 14,-8 0,0 C-14,-8 -12,-24 0,-28 Z" transform="rotate(72)" fill="none" stroke="#f3c677" stroke-width="1.2"/>
+      <path d="M0,-28 C12,-24 14,-8 0,0 C-14,-8 -12,-24 0,-28 Z" transform="rotate(144)" fill="none" stroke="#f3c677" stroke-width="1.2"/>
+      <path d="M0,-28 C12,-24 14,-8 0,0 C-14,-8 -12,-24 0,-28 Z" transform="rotate(216)" fill="none" stroke="#f3c677" stroke-width="1.2"/>
+      <path d="M0,-28 C12,-24 14,-8 0,0 C-14,-8 -12,-24 0,-28 Z" transform="rotate(288)" fill="none" stroke="#f3c677" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="6" fill="#3b1020" stroke="#f3c677" stroke-width="1.1"/>
+      <circle cx="0" cy="0" r="2" fill="#f3c677"/>
+    </g>
+  </defs>
+  <circle cx="65" cy="65" r="46" fill="none" stroke="#f9a8d4" stroke-width="0.7" stroke-dasharray="2 5" opacity="0.5"/>
+  <use href="#bunga-diraja" x="65" y="65"/>
+  <use href="#bunga-diraja" x="0" y="0"/>
+  <use href="#bunga-diraja" x="130" y="0"/>
+  <use href="#bunga-diraja" x="0" y="130"/>
+  <use href="#bunga-diraja" x="130" y="130"/>
+</svg>

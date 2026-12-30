@@ -205,6 +205,86 @@
             z-index: 1;
         }
 
+        .admin-hero-compact {
+            background: linear-gradient(135deg, #06261f 0%, #0b4136 60%, #105749 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-hero-compact::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.18;
+            background-image: url("{{ asset('images/batik-admin.svg') }}");
+            background-repeat: repeat;
+            background-size: 120px 120px;
+            pointer-events: none;
+        }
+
+        .admin-hero-pendaftaran {
+            background: linear-gradient(135deg, #0f3320 0%, #174a2f 60%, #1f633f 100%);
+        }
+
+        .admin-hero-pendaftaran::before {
+            background-image: url("{{ asset('images/batik-emerald.svg') }}");
+            background-size: 140px 140px;
+        }
+
+        .admin-hero-program {
+            background: linear-gradient(135deg, #101d3b 0%, #192d59 60%, #223d75 100%);
+        }
+
+        .admin-hero-program::before {
+            background-image: url("{{ asset('images/batik-mod-program.svg') }}");
+            background-size: 120px 120px;
+        }
+
+        .admin-hero-jadual {
+            background: linear-gradient(135deg, #09313d 0%, #0f4657 60%, #155c72 100%);
+        }
+
+        .admin-hero-jadual::before {
+            background-image: url("{{ asset('images/batik-mod-jadual.svg') }}");
+            background-size: 140px 80px;
+        }
+
+        .admin-hero-pengajar {
+            background: linear-gradient(135deg, #3b1020 0%, #54172d 60%, #6d1f3c 100%);
+        }
+
+        .admin-hero-pengajar::before {
+            background-image: url("{{ asset('images/batik-mod-pengajar.svg') }}");
+            background-size: 130px 130px;
+        }
+
+        .admin-hero-testimoni {
+            background: linear-gradient(135deg, #3b2510 0%, #543517 60%, #6e4720 100%);
+        }
+
+        .admin-hero-testimoni::before {
+            background-image: url("{{ asset('images/batik-mod-testimoni.svg') }}");
+            background-size: 100px 100px;
+        }
+
+        .admin-hero-faq {
+            background: linear-gradient(135deg, #26143b 0%, #381e57 60%, #4b2873 100%);
+        }
+
+        .admin-hero-faq::before {
+            background-image: url("{{ asset('images/batik-mod-faq.svg') }}");
+            background-size: 120px 120px;
+        }
+
+        .admin-hero-tetapan {
+            background: linear-gradient(135deg, #1b2430 0%, #273445 60%, #34455c 100%);
+        }
+
+        .admin-hero-tetapan::before {
+            background-image: url("{{ asset('images/batik-mod-tetapan.svg') }}");
+            background-size: 110px 110px;
+        }
+
         .batik-ribbon {
             height: 22px;
             width: 100%;

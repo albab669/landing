@@ -9,7 +9,7 @@
                     <i class="bi bi-book-half fs-5"></i>
                 </span>
                 <span class="lh-sm">
-                    <span class="d-block fs-6 fw-bold">Al-Hidayah</span>
+                    <span class="d-block fs-6 fw-bold">{{ $tetapan['nama_ringkas'] }}</span>
                     <small class="d-block text-muted fw-medium" style="font-size: 0.72rem;">Pusat Pengajian Al-Quran</small>
                 </span>
             </a>
@@ -43,7 +43,7 @@
                 <div class="col-lg-7">
                     <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-1 mb-4" style="background: rgba(200, 155, 60, 0.18); border: 1px solid rgba(200, 155, 60, 0.35);">
                         <i class="bi bi-stars text-gold"></i>
-                        <span class="small fw-semibold text-white">Pendaftaran Pengambilan Baharu 2026 Kini Dibuka</span>
+                        <span class="small fw-semibold text-white">{{ $tetapan['pengumuman_hero'] }}</span>
                     </div>
 
                     <p class="font-arabic fs-3 text-gold mb-2" dir="rtl" lang="ar">
@@ -54,11 +54,11 @@
                     </p>
 
                     <h1 class="display-5 fw-extrabold lh-sm mb-3">
-                        Bimbingan Al-Quran <span class="text-gold">Bersanad & Sistematik</span> Untuk Seluruh Keluarga
+                        {{ $tetapan['tajuk_hero'] }}
                     </h1>
 
                     <p class="lead text-white-50 mb-4 pe-lg-4" style="font-size: 1.08rem;">
-                        Daripada asas Iqra' kanak-kanak hingga kelas mengaji dewasa dari kosong, tahsin tajwid, tahfiz, dan talaqqi 30 juzuk. Pilihan kelas bersemuka di pusat pengajian atau secara langsung dalam talian.
+                        {{ $tetapan['subtajuk_hero'] }}
                     </p>
 
                     <div class="d-flex flex-wrap gap-3 mb-4">
@@ -97,25 +97,25 @@
                         <div class="row g-3 mb-4">
                             <div class="col-6">
                                 <div class="p-3 rounded-1" style="background: rgba(255, 255, 255, 0.08);">
-                                    <div class="fs-2 fw-bold text-gold">500+</div>
+                                    <div class="fs-2 fw-bold text-gold">{{ $tetapan['stat_pelajar'] }}</div>
                                     <div class="small text-white-50">Pelajar Aktif</div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="p-3 rounded-1" style="background: rgba(255, 255, 255, 0.08);">
-                                    <div class="fs-2 fw-bold text-gold">15+</div>
+                                    <div class="fs-2 fw-bold text-gold">{{ $tetapan['stat_asatizah'] }}</div>
                                     <div class="small text-white-50">Asatizah Bertauliah</div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="p-3 rounded-1" style="background: rgba(255, 255, 255, 0.08);">
-                                    <div class="fs-2 fw-bold text-gold">98%</div>
+                                    <div class="fs-2 fw-bold text-gold">{{ $tetapan['stat_kepuasan'] }}</div>
                                     <div class="small text-white-50">Kepuasan Ibu Bapa</div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="p-3 rounded-1" style="background: rgba(255, 255, 255, 0.08);">
-                                    <div class="fs-2 fw-bold text-gold">6</div>
+                                    <div class="fs-2 fw-bold text-gold">{{ $jumlahProgram }}</div>
                                     <div class="small text-white-50">Modul Berstruktur</div>
                                 </div>
                             </div>
@@ -286,11 +286,9 @@
                     <div class="col-lg-4">
                         <div class="testimonial-card p-4 h-100 d-flex flex-column">
                             <div class="text-gold mb-3">
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
+                                @for ($i = 0; $i < ($item->bintang ?? 5); $i++)
+                                    <i class="bi bi-star-fill"></i>
+                                @endfor
                             </div>
                             <p class="text-secondary mb-4 flex-grow-1">"{{ $item['ulasan'] }}"</p>
                             <div class="pt-3 border-top">
@@ -328,7 +326,7 @@
                             </span>
                             <div>
                                 <div class="fw-semibold">Alamat Pusat Pengajian</div>
-                                <div class="small text-white-50">No. 18-2, Jalan Ilmu 3/4, Seksyen 7, 40000 Shah Alam, Selangor</div>
+                                <div class="small text-white-50">{{ $tetapan['alamat'] }}</div>
                             </div>
                         </div>
 
@@ -338,7 +336,7 @@
                             </span>
                             <div>
                                 <div class="fw-semibold">Hotline & WhatsApp</div>
-                                <div class="small text-white-50">+60 11-2345 6789 (Pejabat Urusan)</div>
+                                <div class="small text-white-50">{{ $tetapan['telefon'] }} (Pejabat Urusan)</div>
                             </div>
                         </div>
 
@@ -348,7 +346,7 @@
                             </span>
                             <div>
                                 <div class="fw-semibold">Waktu Operasi</div>
-                                <div class="small text-white-50">Isnin – Ahad: 9:00 Pagi – 10:00 Malam (Tutup Cuti Umum)</div>
+                                <div class="small text-white-50">{{ $tetapan['waktu_operasi'] }}</div>
                             </div>
                         </div>
                     </div>
@@ -411,7 +409,7 @@
     <div class="batik-ribbon" aria-hidden="true"></div>
 
     {{-- Footer --}}
-    <footer class="bg-emerald-dark text-white pt-5 pb-4">
+    <footer class="bg-emerald-dark text-white pt-5" style="padding-bottom: 5.5rem;">
         <div class="container">
             <div class="row g-4 pb-4 border-bottom border-white border-opacity-10">
                 <div class="col-lg-4">
@@ -434,6 +432,7 @@
                         <li><a href="#kelebihan" class="text-white-50 text-decoration-none">Tentang Kami</a></li>
                         <li><a href="#program" class="text-white-50 text-decoration-none">Program</a></li>
                         <li><a href="#jadual" class="text-white-50 text-decoration-none">Jadual Kelas</a></li>
+                        <li><a href="{{ route('admin.login') }}" class="text-gold text-decoration-none fw-semibold"><i class="bi bi-shield-lock me-1"></i>Portal Admin</a></li>
                     </ul>
                 </div>
 
@@ -450,15 +449,15 @@
                 <div class="col-lg-3">
                     <h4 class="h6 fw-bold mb-3 text-gold">Hubungi Kami</h4>
                     <ul class="list-unstyled small text-white-50 d-flex flex-column gap-2">
-                        <li><i class="bi bi-geo-alt me-2 text-gold"></i>Seksyen 7, Shah Alam, Selangor</li>
-                        <li><i class="bi bi-telephone me-2 text-gold"></i>+60 11-2345 6789</li>
-                        <li><i class="bi bi-envelope me-2 text-gold"></i>daftar@alhidayahquran.my</li>
+                        <li><i class="bi bi-geo-alt me-2 text-gold"></i>{{ $tetapan['alamat'] }}</li>
+                        <li><i class="bi bi-telephone me-2 text-gold"></i>{{ $tetapan['telefon'] }}</li>
+                        <li><i class="bi bi-envelope me-2 text-gold"></i>{{ $tetapan['emel'] }}</li>
                     </ul>
                 </div>
             </div>
 
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 small text-white-50">
-                <div>&copy; {{ date('Y') }} Pusat Pengajian Al-Quran Al-Hidayah. Hak cipta terpelihara.</div>
+                <div>&copy; {{ date('Y') }} {{ $tetapan['nama_pusat'] }}. Hak cipta terpelihara.</div>
                 <div class="mt-2 mt-md-0 d-flex align-items-center gap-3">
                     <span>Dibina dengan Laravel, Livewire & Bootstrap 5</span>
                     <a href="{{ route('admin.login') }}" class="text-gold text-decoration-none fw-semibold">
@@ -468,4 +467,19 @@
             </div>
         </div>
     </footer>
+
+    {{-- Floating WhatsApp CTA --}}
+    @if (! empty($tetapan['whatsapp']))
+        <a
+            href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $tetapan['whatsapp']) }}?text={{ urlencode('Assalamualaikum, saya ingin bertanya tentang kelas pengajian Al-Quran.') }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-success shadow-lg rounded-1 d-inline-flex align-items-center gap-2 position-fixed bottom-0 end-0 m-4 px-3 py-2"
+            style="z-index: 1030;"
+            aria-label="Hubungi kami di WhatsApp"
+        >
+            <i class="bi bi-whatsapp fs-5"></i>
+            <span class="small fw-semibold d-none d-sm-inline">Tanya WhatsApp</span>
+        </a>
+    @endif
 @endsection
