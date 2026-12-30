@@ -26,7 +26,10 @@
             --quran-gold-light: #f8f1df;
             --quran-ivory: #faf8f3;
             --quran-ink: #1e293b;
-            --quran-muted: #5b6b79;
+            --quran-muted: #374151;
+            --bs-secondary-color: #374151;
+            --bs-secondary-rgb: 55, 65, 81;
+            --bs-body-color: #1e293b;
             --bs-border-radius: 0.2rem;
             --bs-border-radius-sm: 0.15rem;
             --bs-border-radius-lg: 0.25rem;
@@ -57,6 +60,15 @@
 
         .text-gold {
             color: var(--quran-gold) !important;
+        }
+
+        .text-secondary,
+        .text-muted {
+            color: #374151 !important;
+        }
+
+        .text-white-50 {
+            color: rgba(255, 255, 255, 0.82) !important;
         }
 
         .bg-emerald {
