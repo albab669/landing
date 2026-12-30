@@ -27,8 +27,10 @@
         };
     @endphp
 
-    {{-- Admin Topbar --}}
-    <nav class="navbar bg-emerald-dark navbar-dark py-2 py-md-3 sticky-top shadow-sm">
+    {{-- Sticky Admin Header (Topbar + Desktop Module Menus) --}}
+    <div id="adminStickyHeader" class="sticky-top shadow-sm admin-sticky-header" style="z-index: 1020;">
+        {{-- Admin Topbar --}}
+        <nav class="navbar bg-emerald-dark navbar-dark py-2 py-md-3">
         <div class="container">
             <div class="d-flex align-items-center gap-2">
                 <button
@@ -43,12 +45,12 @@
                 </button>
 
                 <a class="navbar-brand d-flex align-items-center gap-2 fw-bold m-0" href="{{ route('admin.dashboard') }}">
-                    <span class="d-inline-flex align-items-center justify-content-center rounded-1 bg-gold-soft text-emerald" style="width: 34px; height: 34px;">
+                    <span class="admin-brand-icon d-inline-flex align-items-center justify-content-center rounded-1 bg-gold-soft text-emerald">
                         <i class="bi bi-book-half"></i>
                     </span>
                     <span class="lh-sm">
                         <span class="d-block fs-6">Al-Hidayah</span>
-                        <small class="d-block text-white-50 fw-normal" style="font-size: 0.68rem;">Panel Pentadbir</small>
+                        <small class="admin-brand-sub d-block text-white-50 fw-normal" style="font-size: 0.68rem;">Panel Pentadbir</small>
                     </span>
                 </a>
             </div>
@@ -72,6 +74,22 @@
             </div>
         </div>
     </nav>
+
+        {{-- Desktop Module Navigation Strip --}}
+        <div class="admin-nav-strip bg-white border-bottom d-none d-lg-block py-1">
+            <div class="container">
+                <ul class="nav nav-underline flex-nowrap overflow-x-auto gap-2 small fw-semibold">
+                    @foreach ($adminNavItems as $nav)
+                        <li class="nav-item">
+                            <a class="nav-link px-2 text-nowrap {{ request()->routeIs($nav['match']) ? 'active text-emerald' : 'text-secondary' }}" href="{{ route($nav['route']) }}">
+                                <i class="bi {{ $nav['ikon'] }} me-1"></i>{{ $nav['label'] }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+    </div>
 
     {{-- Mobile Offcanvas Navigation Drawer --}}
     <div class="offcanvas offcanvas-start bg-emerald-dark text-white" tabindex="-1" id="adminMobileMenu" aria-labelledby="adminMobileMenuLabel" style="max-width: 290px;">
@@ -112,21 +130,6 @@
                     </button>
                 </form>
             </div>
-        </div>
-    </div>
-
-    {{-- Desktop Module Navigation Strip --}}
-    <div class="bg-white border-bottom shadow-sm d-none d-lg-block">
-        <div class="container">
-            <ul class="nav nav-underline flex-nowrap overflow-x-auto py-1 gap-2 small fw-semibold">
-                @foreach ($adminNavItems as $nav)
-                    <li class="nav-item">
-                        <a class="nav-link px-2 text-nowrap {{ request()->routeIs($nav['match']) ? 'active text-emerald' : 'text-secondary' }}" href="{{ route($nav['route']) }}">
-                            <i class="bi {{ $nav['ikon'] }} me-1"></i>{{ $nav['label'] }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
         </div>
     </div>
 

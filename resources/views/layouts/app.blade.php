@@ -179,6 +179,54 @@
             font-size: 0.875rem;
         }
 
+        /* Admin Sticky Header Shrink on Scroll */
+        .admin-sticky-header .navbar {
+            transition: padding 0.25s ease;
+        }
+
+        .admin-sticky-header .admin-brand-icon {
+            width: 34px;
+            height: 34px;
+            transition: width 0.25s ease, height 0.25s ease;
+        }
+
+        .admin-sticky-header .admin-nav-strip {
+            transition: padding 0.25s ease;
+        }
+
+        .admin-sticky-header .admin-nav-strip .nav-link {
+            transition: padding 0.25s ease, font-size 0.25s ease;
+        }
+
+        .admin-sticky-header.admin-header-scrolled {
+            box-shadow: 0 6px 20px rgba(8, 51, 42, 0.16) !important;
+        }
+
+        .admin-sticky-header.admin-header-scrolled .navbar {
+            padding-top: 0.3rem !important;
+            padding-bottom: 0.3rem !important;
+        }
+
+        .admin-sticky-header.admin-header-scrolled .admin-brand-icon {
+            width: 28px;
+            height: 28px;
+        }
+
+        .admin-sticky-header.admin-header-scrolled .admin-brand-sub {
+            display: none !important;
+        }
+
+        .admin-sticky-header.admin-header-scrolled .admin-nav-strip {
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+        .admin-sticky-header.admin-header-scrolled .admin-nav-strip .nav-link {
+            padding-top: 0.35rem;
+            padding-bottom: 0.35rem;
+            font-size: 0.82rem;
+        }
+
         .navbar-glass .nav-link {
             color: var(--quran-ink);
             font-weight: 500;
@@ -559,6 +607,15 @@
                 };
                 onScroll();
                 window.addEventListener('scroll', onScroll, { passive: true });
+            }
+
+            const adminHeader = document.getElementById('adminStickyHeader');
+            if (adminHeader) {
+                const onAdminScroll = () => {
+                    adminHeader.classList.toggle('admin-header-scrolled', window.scrollY > 40);
+                };
+                onAdminScroll();
+                window.addEventListener('scroll', onAdminScroll, { passive: true });
             }
 
             const revealEls = document.querySelectorAll('[data-reveal]');
